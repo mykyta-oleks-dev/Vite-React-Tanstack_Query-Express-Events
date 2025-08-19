@@ -1,8 +1,63 @@
-# React + Vite
+# Description
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is a React (+ Express) application for managing public events. Manage data about the event you like or browse the list of events that there are with caching and smart data fetching!
 
-Currently, two official plugins are available:
+## Technologies used
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+-   JavaScript - a high-level, multi-paradigm programming language.
+
+-   Node.JS - free, open-source, cross-platform JavaScript runtime environment.
+
+-   npm - package manager for the JavaScript programming language maintained by npm, Inc., a subsidiary of GitHub.
+
+-   React - a free and open-source front-end JavaScript library for building user interfaces.
+
+-   Vite - a build tool and development server for modern JavaScript projects, designed to provide a fast and lean development experience.
+
+-   Express - a fast, unopinionated, and minimalist web application framework for Node.js
+
+-   Tanstack Query - a JavaScript library designed to simplify the complex task of data fetching and caching in React applications.
+
+## Installation
+
+The project uses `npm` as the package manager.
+
+```shell
+$ npm install
+```
+
+Do not forget to install dependancies for the backend app as well by navigating to the `backend` folder and repeating the command above.
+
+## Running the project
+
+To run the application in development mode:
+
+```shell
+$ npm run dev
+```
+
+To run the server application, navigate to `backend` folder and run:
+
+```shell
+$ npm start
+```
+
+To build the project files:
+
+```shell
+$ npm run build
+```
+
+The application needs the server to function correctly.
+
+## Features
+
+-   Browse events: Go to the events page and get the list of last 3 and of all events by search term.
+
+-   Read event details: Choose an event you are interested in and read full information about it on separate page.
+
+-   Create a new one: Navigate to the form for the new event and put necessary information.
+
+-   Edit events: Edit the information for the events, if you have encountered errors or possible improvements.
+
+-   Delete events: If needed, delete the event from the system by clicking the button on its page.
