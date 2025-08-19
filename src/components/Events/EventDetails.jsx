@@ -7,11 +7,15 @@ import ErrorBlock from '../UI/ErrorBlock.jsx';
 import { useMutation } from '@tanstack/react-query';
 import { fetchDeleteEvent } from '../../http/index.js';
 import queryClient from '../../query/index.js';
+import { useState } from 'react';
+import Modal from '../UI/Modal.jsx';
 
 export default function EventDetails() {
 	const { id } = useParams();
 	const { data, isPending, error } = useEvent(id);
 	const navigate = useNavigate();
+
+	const [isDeleting, setIsDeleting] = useState(false);
 
 	const {
 		mutate,
@@ -30,32 +34,72 @@ export default function EventDetails() {
 
 	console.log(errorDelete);
 
+	const handleStartDeleting = () => {
+		setIsDeleting(true);
+	};
+
+	const handleStopDeleting = () => {
+		setIsDeleting(false);
+	};
+
 	const handleDelete = () => {
-		console.log('deleting');
 		mutate();
 	};
 
 	return (
 		<>
+			{isDeleting && (
+				<Modal onClose={handleStopDeleting}>
+					{isPendingDelete ? (
+						<>
+							<h2>Deleting...</h2>
+							<p>Please wait</p>
+						</>
+					) : (
+						<>
+							<h2>Are you sure?</h2>
+							<p>This action is irreversible.</p>
+							<div className="form-actions">
+								<button
+									type="button"
+									className="button-text"
+									onClick={handleStopDeleting}
+								>
+									Cancel
+								</button>
+								<button
+									type="button"
+									className="button"
+									onClick={handleDelete}
+									disabled={isPendingDelete}
+								>
+									Delete
+								</button>
+							</div>
+						</>
+					)}
+					{errorDelete && (
+						<ErrorBlock
+							title="Failed to delete an event"
+							message={
+								errorDelete.info?.message ??
+								'Please try again later'
+							}
+						/>
+					)}
+				</Modal>
+			)}
 			<Outlet />
 			<Header>
 				<Link to="/events" className="nav-item">
 					View all Events
 				</Link>
 			</Header>
-			{(isPending || isPendingDelete) && <LoadingIndicator />}
+			{isPending && <LoadingIndicator />}
 			{error && (
 				<ErrorBlock
 					title="Failed to fetch an event"
 					message={error.info?.message ?? 'Please try again later'}
-				/>
-			)}
-			{errorDelete && (
-				<ErrorBlock
-					title="Failed to delete an event"
-					message={
-						errorDelete.info?.message ?? 'Please try again later'
-					}
 				/>
 			)}
 			{data && (
@@ -63,7 +107,9 @@ export default function EventDetails() {
 					<header>
 						<h1>{data.title}</h1>
 						<nav>
-							<button onClick={handleDelete}>Delete</button>
+							<button onClick={handleStartDeleting}>
+								Delete
+							</button>
 							<Link to="edit">Edit</Link>
 						</nav>
 					</header>
