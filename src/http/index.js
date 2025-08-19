@@ -1,5 +1,13 @@
-export async function fetchEvents() {
-	const response = await fetch('http://localhost:3000/events');
+export async function fetchEvents(search, signal) {
+	let url = 'http://localhost:3000/events';
+
+	if (search) url += `?search=${search}`;
+
+	console.log(url);
+
+	const response = await fetch(url, {
+		signal: signal,
+	});
 
 	if (!response.ok) {
 		const error = new Error('An error occurred while fetching the events');
