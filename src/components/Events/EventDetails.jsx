@@ -13,18 +13,25 @@ export default function EventDetails() {
 	const { data, isPending, error } = useEvent(id);
 	const navigate = useNavigate();
 
-	const { mutate, isPending: isPendingDelete, error: errorDelete } = useMutation({
+	const {
+		mutate,
+		isPending: isPendingDelete,
+		error: errorDelete,
+	} = useMutation({
 		mutationFn: () => fetchDeleteEvent(id),
 		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ['events'] });
+			queryClient.invalidateQueries({
+				queryKey: ['events'],
+				refetchType: 'none',
+			});
 			navigate('/');
 		},
 	});
 
-	console.log(errorDelete)
+	console.log(errorDelete);
 
 	const handleDelete = () => {
-		console.log('deleting')
+		console.log('deleting');
 		mutate();
 	};
 
@@ -46,7 +53,9 @@ export default function EventDetails() {
 			{errorDelete && (
 				<ErrorBlock
 					title="Failed to delete an event"
-					message={errorDelete.info?.message ?? 'Please try again later'}
+					message={
+						errorDelete.info?.message ?? 'Please try again later'
+					}
 				/>
 			)}
 			{data && (
