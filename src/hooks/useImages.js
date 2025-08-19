@@ -5,6 +5,7 @@ const useImages = () =>
 	useQuery({
 		queryKey: ['events', 'images'],
 		queryFn: ({ signal }) => fetchSelectableImages(signal),
+		staleTime: 10000
 	});
 
 export default useImages;
