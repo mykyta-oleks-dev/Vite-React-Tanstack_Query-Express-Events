@@ -9,7 +9,7 @@ export default function FindEventSection() {
 	const searchElement = useRef();
 	const [searchTerm, setSearchTerm] = useState('');
 
-	const { data, isPending, error } = useEventsList(searchTerm);
+	const { data, isPending, error } = useEventsList({ search: searchTerm });
 
 	function handleSubmit(event) {
 		event.preventDefault();

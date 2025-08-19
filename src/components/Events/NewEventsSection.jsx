@@ -4,7 +4,7 @@ import EventItem from './EventItem.jsx';
 import useEventsList from '../../hooks/useEventsList.js';
 
 export default function NewEventsSection() {
-	const { data, isPending: isLoading, error } = useEventsList();
+	const { data, isPending: isLoading, error } = useEventsList({ max: 3 });
 
 	let content;
 

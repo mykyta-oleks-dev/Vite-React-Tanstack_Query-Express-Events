@@ -19,10 +19,11 @@ export async function createNewEvent(eventData) {
 	return event;
 }
 
-export async function fetchEventsList(search, signal) {
-	let url = 'http://localhost:3000/events';
+export async function fetchEventsList({ search, max }, signal) {
+	const url = new URL('http://localhost:3000/events');
 
-	if (search) url += `?search=${search}`;
+	if (search) url.searchParams.append('search', search);
+	if (max) url.searchParams.append('max', max);
 
 	const response = await fetch(url, {
 		signal: signal,
