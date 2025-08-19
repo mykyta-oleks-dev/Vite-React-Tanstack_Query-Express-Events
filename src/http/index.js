@@ -1,9 +1,7 @@
-export async function fetchEvents(search, signal) {
+export async function fetchEventsList(search, signal) {
 	let url = 'http://localhost:3000/events';
 
 	if (search) url += `?search=${search}`;
-
-	console.log(url);
 
 	const response = await fetch(url, {
 		signal: signal,
@@ -19,4 +17,80 @@ export async function fetchEvents(search, signal) {
 	const { events } = await response.json();
 
 	return events;
+}
+
+export async function fetchEvent(id, signal) {
+	let url = 'http://localhost:3000/events/' + id;
+
+	const response = await fetch(url, {
+		signal: signal,
+	});
+
+	if (!response.ok) {
+		const error = new Error('An error occurred while fetching the events');
+		error.code = response.status;
+		error.info = await response.json();
+		throw error;
+	}
+
+	const { event } = await response.json();
+
+	return event;
+}
+
+export async function fetchDeleteEvent(id) {
+	let url = 'http://localhost:3000/events/' + id;
+
+	const response = await fetch(url, {
+		method: 'DELETE',
+	});
+
+	if (!response.ok) {
+		const error = new Error('An error occurred while fetching the events');
+		error.code = response.status;
+		error.info = await response.json();
+		throw error;
+	}
+
+	const { event } = await response.json();
+
+	return event;
+}
+
+export async function fetchSelectableImages(signal) {
+	const response = await fetch(`http://localhost:3000/events/images`, {
+		signal,
+	});
+
+	if (!response.ok) {
+		const error = new Error('An error occurred while fetching the images');
+		error.code = response.status;
+		error.info = await response.json();
+		throw error;
+	}
+
+	const { images } = await response.json();
+
+	return images;
+}
+
+export async function createNewEvent(eventData) {
+	const response = await fetch(`http://localhost:3000/events`, {
+		method: 'POST',
+		body: JSON.stringify(eventData),
+		headers: {
+			'Content-Type': 'application/json',
+		},
+	});
+
+	if (!response.ok) {
+		const error = new Error('An error occurred while creating the event');
+		error.code = response.status;
+		error.info = await response.json();
+		throw error;
+	}
+
+	const { event } = await response.json();
+
+	return event;
 }

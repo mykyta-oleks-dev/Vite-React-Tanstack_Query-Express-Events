@@ -1,10 +1,10 @@
 import LoadingIndicator from '../UI/LoadingIndicator.jsx';
 import ErrorBlock from '../UI/ErrorBlock.jsx';
 import EventItem from './EventItem.jsx';
-import useEvents from '../../hooks/useEvents.js';
+import useEventsList from '../../hooks/useEventsList.js';
 
 export default function NewEventsSection() {
-	const { data, isPending: isLoading, error } = useEvents();
+	const { data, isPending: isLoading, error } = useEventsList();
 
 	let content;
 

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useRef } from 'react';
-import useEvents from '../../hooks/useEvents';
+import useEventsList from '../../hooks/useEventsList';
 import LoadingIndicator from '../UI/LoadingIndicator';
 import ErrorBlock from '../UI/ErrorBlock';
 import EventItem from './EventItem';
@@ -9,7 +9,7 @@ export default function FindEventSection() {
 	const searchElement = useRef();
 	const [searchTerm, setSearchTerm] = useState('');
 
-	const { data, isPending, error } = useEvents(searchTerm);
+	const { data, isPending, error } = useEventsList(searchTerm);
 
 	function handleSubmit(event) {
 		event.preventDefault();
