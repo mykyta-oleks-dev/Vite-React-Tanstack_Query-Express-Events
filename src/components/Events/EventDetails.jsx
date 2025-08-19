@@ -5,7 +5,7 @@ import useEvent from '../../hooks/useEvent.js';
 import LoadingIndicator from '../UI/LoadingIndicator.jsx';
 import ErrorBlock from '../UI/ErrorBlock.jsx';
 import { useMutation } from '@tanstack/react-query';
-import { fetchDeleteEvent } from '../../http/index.js';
+import { deleteEvent } from '../../http/index.js';
 import queryClient from '../../query/index.js';
 import { useState } from 'react';
 import Modal from '../UI/Modal.jsx';
@@ -22,7 +22,7 @@ export default function EventDetails() {
 		isPending: isPendingDelete,
 		error: errorDelete,
 	} = useMutation({
-		mutationFn: () => fetchDeleteEvent(id),
+		mutationFn: () => deleteEvent(id),
 		onSuccess: () => {
 			queryClient.invalidateQueries({
 				queryKey: ['events'],
@@ -95,7 +95,11 @@ export default function EventDetails() {
 					View all Events
 				</Link>
 			</Header>
-			{isPending && <LoadingIndicator />}
+			{isPending && (
+				<div className="center">
+					<LoadingIndicator />
+				</div>
+			)}
 			{error && (
 				<ErrorBlock
 					title="Failed to fetch an event"

@@ -1,3 +1,24 @@
+export async function createNewEvent(eventData) {
+	const response = await fetch(`http://localhost:3000/events`, {
+		method: 'POST',
+		body: JSON.stringify(eventData),
+		headers: {
+			'Content-Type': 'application/json',
+		},
+	});
+
+	if (!response.ok) {
+		const error = new Error('An error occurred while creating the event');
+		error.code = response.status;
+		error.info = await response.json();
+		throw error;
+	}
+
+	const { event } = await response.json();
+
+	return event;
+}
+
 export async function fetchEventsList(search, signal) {
 	let url = 'http://localhost:3000/events';
 
@@ -38,25 +59,6 @@ export async function fetchEvent(id, signal) {
 	return event;
 }
 
-export async function fetchDeleteEvent(id) {
-	let url = 'http://localhost:3000/events/' + id;
-
-	const response = await fetch(url, {
-		method: 'DELETE',
-	});
-
-	if (!response.ok) {
-		const error = new Error('An error occurred while fetching the events');
-		error.code = response.status;
-		error.info = await response.json();
-		throw error;
-	}
-
-	const { event } = await response.json();
-
-	return event;
-}
-
 export async function fetchSelectableImages(signal) {
 	const response = await fetch(`http://localhost:3000/events/images`, {
 		signal,
@@ -74,10 +76,10 @@ export async function fetchSelectableImages(signal) {
 	return images;
 }
 
-export async function createNewEvent(eventData) {
-	const response = await fetch(`http://localhost:3000/events`, {
-		method: 'POST',
-		body: JSON.stringify(eventData),
+export async function updateEvent({ id, eventData }) {
+	const response = await fetch('http://localhost:3000/events/' + id, {
+		method: 'PUT',
+		body: JSON.stringify({ event: eventData }),
 		headers: {
 			'Content-Type': 'application/json',
 		},
@@ -85,6 +87,25 @@ export async function createNewEvent(eventData) {
 
 	if (!response.ok) {
 		const error = new Error('An error occurred while creating the event');
+		error.code = response.status;
+		error.info = await response.json();
+		throw error;
+	}
+
+	const { event } = await response.json();
+
+	return event;
+}
+
+export async function deleteEvent(id) {
+	let url = 'http://localhost:3000/events/' + id;
+
+	const response = await fetch(url, {
+		method: 'DELETE',
+	});
+
+	if (!response.ok) {
+		const error = new Error('An error occurred while fetching the events');
 		error.code = response.status;
 		error.info = await response.json();
 		throw error;

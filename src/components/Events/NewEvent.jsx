@@ -24,6 +24,15 @@ export default function NewEvent() {
 
 	return (
 		<Modal onClose={() => navigate('../')}>
+			{error && (
+				<ErrorBlock
+					title="Failed to create event"
+					message={
+						error.info?.message ??
+						'Failed to create event, check your inputs and/or try again later'
+					}
+				/>
+			)}
 			<EventForm onSubmit={handleSubmit}>
 				{isPending ? (
 					'Submitting...'
@@ -38,15 +47,6 @@ export default function NewEvent() {
 					</>
 				)}
 			</EventForm>
-			{error && (
-				<ErrorBlock
-					title="Failed to create event"
-					message={
-						error.info?.message ??
-						'Failed to create event, check your inputs and/or try again later'
-					}
-				/>
-			)}
 		</Modal>
 	);
 }

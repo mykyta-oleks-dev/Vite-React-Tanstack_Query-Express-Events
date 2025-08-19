@@ -18,7 +18,12 @@ export default function FindEventSection() {
 
 	let content = <p>Please enter a search term to find events.</p>;
 
-	if (isPending) content = <LoadingIndicator />;
+	if (isPending)
+		content = (
+			<div className="center">
+				<LoadingIndicator />
+			</div>
+		);
 
 	if (error) {
 		content = (

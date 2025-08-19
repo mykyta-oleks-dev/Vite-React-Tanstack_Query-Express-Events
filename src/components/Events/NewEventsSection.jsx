@@ -9,7 +9,11 @@ export default function NewEventsSection() {
 	let content;
 
 	if (isLoading) {
-		content = <LoadingIndicator />;
+		content = (
+			<div className="center">
+				<LoadingIndicator />
+			</div>
+		);
 	}
 
 	if (error) {
